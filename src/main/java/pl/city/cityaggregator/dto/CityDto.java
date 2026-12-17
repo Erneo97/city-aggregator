@@ -5,6 +5,8 @@ import lombok.Builder;
 @Builder
 public record CityDto(
         String city,
-        String country
+        String country,
+        String countryCode,
+        Long population
 ) {
 }

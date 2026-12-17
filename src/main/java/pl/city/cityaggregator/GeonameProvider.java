@@ -15,7 +15,7 @@ public class GeonameProvider {
 
     private final String username;
 
-    public GeonameProvider(GeonamesClient geonamesClient, `@Value("${geoname.api.username}") String username) {
+    public GeonameProvider(GeonamesClient geonamesClient, @Value("${geoname.api.username}") String username) {
         this.geonamesClient = geonamesClient;
         this.username = username;
     }
