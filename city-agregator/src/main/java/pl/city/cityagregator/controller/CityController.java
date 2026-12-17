@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import pl.city.cityagregator.CityInformationProvider;
 import pl.city.cityagregator.dto.AggreagtionInformation;
 import pl.city.cityagregator.dto.CityDto;
+import pl.city.cityagregator.dto.Geoname.CityInformation;
 import pl.city.cityagregator.dto.MetaData;
 import pl.city.cityagregator.mapper.CityMapper;
 
@@ -26,13 +27,11 @@ public class CityController {
     public AggreagtionInformation getCity(@PathVariable("city") String city) {
         LocalDateTime date = LocalDateTime.now();
         List<String> source = new ArrayList<>();
-        CityDto information = cityMapper.toCity(
-                cityInformationProvider.getCityByName(city)
-        );
-        source.add("GeoName");
+        CityInformation information = cityInformationProvider.getCityByName(city);
+        source.add(information.source());
 
         return AggreagtionInformation.builder()
-                .cityInformation(information)
+                .cityInformation(cityMapper.toCity(information))
                 .meta(MetaData.builder().requestedAt(date).sources(source).build())
                 .build();
     }

@@ -4,7 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import pl.city.cityagregator.client.CityInformationClient;
-import pl.city.cityagregator.dto.Geoname.GeoNameCity;
+import pl.city.cityagregator.dto.Geoname.CityInformation;
 
 
 @Slf4j
@@ -20,11 +20,11 @@ public class CityInformationProvider {
         this.username = username;
     }
 
-    public GeoNameCity getCityByName(String name) {
+    public CityInformation getCityByName(String name) {
         return cityInformationCLient.getCity(name, 1, 1, username);
     }
 
-    public GeoNameCity getCityByName(String name, int maxRow) {
+    public CityInformation getCityByName(String name, int maxRow) {
         return cityInformationCLient.getCity(name, 1, maxRow, username);
     }
 }
