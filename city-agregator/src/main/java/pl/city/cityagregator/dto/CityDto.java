@@ -1,4 +1,4 @@
-package pl.city.cityaggregator.dto;
+package pl.city.cityagregator.dto;
 
 import lombok.Builder;
 

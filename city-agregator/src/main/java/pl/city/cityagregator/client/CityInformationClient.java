@@ -1,18 +1,17 @@
-package pl.city.cityaggregator.client;
+package pl.city.cityagregator.client;
 
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import pl.city.cityaggregator.dto.Geoname.GeonameDto;
+import pl.city.cityagregator.dto.Geoname.GeoNameCity;
 
 
-@FeignClient(name = "city-aggregator", url = "${geoname.api.url}")
-public interface GeonamesClient {
-    @GetMapping
-    GeonameDto getCity(
-            @RequestParam("name") String name,
+@FeignClient(name = "city-aggregator", url = "${cityInformation.api.url}")
+public interface CityInformationClient {
+    @GetMapping("/cities/{city}")
+    GeoNameCity getCity(
+            @RequestParam("city") String city,
             @RequestParam(value = "fuzzy") int fuzzy,
-            @RequestParam(value = "country") String country,
             @RequestParam(value = "maxRow") int maxRow,
             @RequestParam(value = "userName") String userName
     );

@@ -1,4 +1,4 @@
-package pl.city.cityaggregator.dto.Geoname;
+package pl.city.cityagregator.dto.Geoname;
 
 public record GeoNameCity (
         String name,

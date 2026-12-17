@@ -1,4 +1,4 @@
-package pl.city.cityaggregator.dto.Geoname;
+package pl.city.cityagregator.dto.Geoname;
 
 import java.util.List;
 
