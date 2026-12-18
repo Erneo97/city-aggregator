@@ -27,6 +27,7 @@
     <modules>
         <module>city-information</module>
         <module>city-agregator</module>
+        <module>weather</module>
     </modules>
 
     <dependencyManagement>
