@@ -5,7 +5,9 @@ public record GeoNameCity (
         String countryCode,
         String countryName,
         String fclName,
-        Long population
+        Long population,
+        String lat,
+        String lng
 )
 {
 }

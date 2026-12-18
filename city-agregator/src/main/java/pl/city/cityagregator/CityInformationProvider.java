@@ -4,7 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import pl.city.cityagregator.client.CityInformationClient;
-import pl.city.cityagregator.dto.Geoname.CityInformation;
+import pl.city.cityagregator.dto.cityinformation.CityInformation;
 
 
 @Slf4j

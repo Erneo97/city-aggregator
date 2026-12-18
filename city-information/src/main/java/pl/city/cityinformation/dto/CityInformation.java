@@ -5,6 +5,8 @@ public record CityInformation(
         String country,
         String countryCode,
         Long population,
-        String source
+        String source,
+        String lat,
+        String lng
 ) {
 }
