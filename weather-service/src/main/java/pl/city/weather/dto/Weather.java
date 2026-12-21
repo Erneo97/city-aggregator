@@ -1,14 +1,14 @@
 package pl.city.weather.dto;
 
 public record Weather(
-        int time, // Unix timestamp (UTC) representing the day
-        int uvIndex, // Maximum UV index for the day
-        double dewPoint, // Average dew point temperature in degrees Celsius for the day
-        double pressure, // Atmospheric pressure in hPa for the day
-        double windSpeed, // Average wind speed in m/s for the day
+        Long time, // Unix timestamp (UTC) representing the day
+        Integer uvIndex, // Maximum UV index for the day
+        Double dewPoint, // Average dew point temperature in degrees Celsius for the day
+        Double pressure, // Atmospheric pressure in hPa for the day
+        Double windSpeed, // Average wind speed in m/s for the day
         String precipType, // Type of precipitation enum: ["rain", "snow", "sleet", "hail"]
-        double temperatureHigh, // Maximum temperature in degrees Celsius for the day
-        double temperatureLow, // Minimum temperature in degrees Celsius for the day
-        double apparentTemperature // Average apparent temperature in degrees Celsius for the day
+        Double temperatureHigh, // Maximum temperature in degrees Celsius for the day
+        Double temperatureLow, // Minimum temperature in degrees Celsius for the day
+        Double apparentTemperature // Average apparent temperature in degrees Celsius for the day
 ) {
 }

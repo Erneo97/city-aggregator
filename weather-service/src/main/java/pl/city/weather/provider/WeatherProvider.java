@@ -1,17 +1,25 @@
 package pl.city.weather.provider;
 
-import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import pl.city.weather.client.InfoplazaClient;
-import pl.city.weather.dto.WeatherResponse;
+import pl.city.weather.dto.WeatherData;
 
 
 @Service
-@RequiredArgsConstructor
+@Slf4j
 public class WeatherProvider {
     private final InfoplazaClient client;
+    private final String apiKey;
 
-    public WeatherResponse getWeather(double lat, double lon ) {
-        return client.getForecast(lat, lon);
+    public WeatherProvider(InfoplazaClient client, @Value("${infoplaza.api.key}") String apiKey) {
+        this.client = client;
+        this.apiKey = apiKey;
+    }
+
+    public WeatherData getWeather(double lat, double lon ) {
+        log.info("Requesting weather for lat: {}, lon: {} and api key", lat, lon);
+        return client.getForecast(lat, lon, apiKey).data();
     }
 }

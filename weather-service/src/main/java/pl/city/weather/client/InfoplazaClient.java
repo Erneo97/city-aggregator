@@ -6,9 +6,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import pl.city.weather.dto.WeatherResponse;
 
 
-@FeignClient(name = "city-aggregator", url = "${infoplaza.api.url}", configuration = InfoplazaFeignConfig.class)
+@FeignClient(name = "city-aggregator", url = "${infoplaza.api.url}")
 public interface InfoplazaClient {
     @GetMapping("/weather/forecast")
     WeatherResponse getForecast(@RequestParam("lat") double lat,
-                                @RequestParam("lon") double lon);
+                                @RequestParam("lon") double lon,
+                                @RequestParam("api_key") String apiKey
+    );
 }
