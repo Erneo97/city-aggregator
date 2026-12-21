@@ -19,7 +19,7 @@ public class WeatherController {
     @GetMapping
     public WeatherData weather(@RequestParam("lat") double lat,
                                @RequestParam("lon") double lon){
-        log.info("Requesting weather for lat: {}, lon: {}", lat, lon);
+        log.info("New request for weather-service; parms: lat: {}, lon: {}", lat, lon);
         return provider.getWeather(lat, lon);
     }
 }

@@ -19,7 +19,7 @@ public class WeatherProvider {
     }
 
     public WeatherData getWeather(double lat, double lon ) {
-        log.info("Requesting weather for lat: {}, lon: {} and api key", lat, lon);
+        log.info("Send request weather by client for lat: {}, lon: {}", lat, lon);
         return client.getForecast(lat, lon, apiKey).data();
     }
 }
