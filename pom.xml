@@ -25,7 +25,7 @@
     </properties>
 
     <modules>
-        <module>city-information</module>
+        <module>information-service</module>
         <module>getway-service</module>
         <module>weather-service</module>
     </modules>
