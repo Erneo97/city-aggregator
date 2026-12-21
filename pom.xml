@@ -26,8 +26,8 @@
 
     <modules>
         <module>city-information</module>
-        <module>city-agregator</module>
-        <module>weather</module>
+        <module>getway-service</module>
+        <module>weather-service</module>
     </modules>
 
     <dependencyManagement>

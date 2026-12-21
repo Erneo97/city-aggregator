@@ -10,9 +10,9 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <artifactId>city-agregator</artifactId>
-    <name>city-agregator</name>
-    <description>city-agregator</description>
+    <artifactId>weather-service</artifactId>
+    <name>weather</name>
+    <description>weather</description>
     <packaging>jar</packaging>
 
 </project>
