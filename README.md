@@ -1,7 +1,7 @@
 
 # Przed uruchomieniem projektu
 
-## 1. Dostęp do API
+## 1. Dostęp do API zewnętrznych
 
 Do pełnego działania aplikacji potrzebujesz własnych kont w zewnętrznych portalach. Odpowiednio względem serwisów:
 
