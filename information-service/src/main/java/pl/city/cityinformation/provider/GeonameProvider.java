@@ -23,10 +23,4 @@ public class GeonameProvider {
                 .findFirst()
                 .orElseThrow(() -> new CityNotFoundException(name));
     }
-
-    public GeoNameCity getCityByName(String name, int maxRow) {
-        return geonamesClient.getCity(name, 1, maxRow, username).geonames().stream()
-                .findFirst()
-                .orElseThrow(() -> new CityNotFoundException(name));
-    }
 }
