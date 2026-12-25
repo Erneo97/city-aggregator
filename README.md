@@ -34,7 +34,7 @@ flowchart LR
 | Moduł                 | Rola                                                                                 |
 |-----------------------|--------------------------------------------------------------------------------------|
 | `getway-service`      | Jedyny publiczny punkt wejścia, łączy dane z pozostałych serwisów                    |
-| `information-service` | Dane o mieście (kraj, populacja, współrzędne) z GeoNames                             |
+| `information-service` | Dane o mieście (kraj, populacja, współrzędne) z GeoNames, wyniki trzymane w cache przez 24 godziny |
 | `weather-service`     | Bieżąca pogoda i prognoza dzienna z Infoplaza, wyniki trzymane w cache przez 30 minut |
 | `common`              | Kod wspólny: wyjątki, ich obsługa i konfiguracja logowania                           |
 
