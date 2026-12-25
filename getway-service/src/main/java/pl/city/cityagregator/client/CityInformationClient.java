@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import pl.city.cityagregator.dto.cityinformation.CityInformation;
 
 
-@FeignClient(name = "city-aggregator", url = "${cityInformation.api.url}")
+@FeignClient(name = "city-aggregator-city", url = "${cityInformation.api.url}")
 public interface CityInformationClient {
     @GetMapping("/cities/{city}")
     CityInformation getCity(
