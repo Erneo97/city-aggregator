@@ -1,4 +1,4 @@
-package pl.city.cityagregator.exception;
+package pl.city.common.exception;
 
 import lombok.Getter;
 import org.springframework.http.HttpStatus;

@@ -1,4 +1,4 @@
-package pl.city.cityinformation.exception;
+package pl.city.common.exception;
 
 import feign.FeignException;
 import lombok.extern.slf4j.Slf4j;
@@ -9,9 +9,9 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 @Slf4j
-public class CityInformationExceptionHandler {
-    @ExceptionHandler(CityInformationException.class)
-    public ProblemDetail handleGlobal(CityInformationException exception) {
+public class GlobalExceptionHandler {
+    @ExceptionHandler(CityAggregatorException.class)
+    public ProblemDetail handleGlobal(CityAggregatorException exception) {
         log.warn("Error domain, status: {}, msg: {}", exception.getStatus(), exception.getMessage());
         return ProblemDetail.forStatusAndDetail(
                 exception.getStatus(),
@@ -20,11 +20,11 @@ public class CityInformationExceptionHandler {
     }
 
     @ExceptionHandler(FeignException.class)
-    public ProblemDetail handleGithub(FeignException exception) {
-        log.warn("Geo Name request failed; status: {}, msg: {}", exception.status(), exception.getMessage());
+    public ProblemDetail handleFeign(FeignException exception) {
+        log.warn("External API request failed; status: {}, msg: {}", exception.status(), exception.getMessage());
         return ProblemDetail.forStatusAndDetail(
                 HttpStatus.BAD_GATEWAY,
-                String.format("Geo Name API request failed staus %d", exception.status())
+                String.format("External API request failed, status: %d", exception.status())
         );
     }
 }

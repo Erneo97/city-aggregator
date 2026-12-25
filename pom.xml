@@ -25,6 +25,7 @@
     </properties>
 
     <modules>
+        <module>common</module>
         <module>information-service</module>
         <module>getway-service</module>
         <module>weather-service</module>

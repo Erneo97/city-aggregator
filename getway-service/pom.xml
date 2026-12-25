@@ -15,4 +15,12 @@
     <description>city-agregator</description>
     <packaging>jar</packaging>
 
+    <dependencies>
+        <dependency>
+            <groupId>pl.city</groupId>
+            <artifactId>common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
+
 </project>
