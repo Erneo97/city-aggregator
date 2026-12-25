@@ -1,0 +1,35 @@
+name: city-aggregator
+
+services:
+  information-service:
+    build:
+      context: .
+      args:
+        MODULE: information-service
+    environment:
+      GEONAME_API_USERNAME: ${GEONAME_API_USERNAME:?set it in the .env file}
+    restart: unless-stopped
+
+  weather-service:
+    build:
+      context: .
+      args:
+        MODULE: weather-service
+    environment:
+      INFOPLAZA_API_KEY: ${INFOPLAZA_API_KEY:?set it in the .env file}
+    restart: unless-stopped
+
+  gateway-service:
+    build:
+      context: .
+      args:
+        MODULE: gateway-service
+    ports:
+      - "8080:8080"
+    environment:
+      CITYINFORMATION_API_URL: http://information-service:8081/
+      WEATHERINFORMATION_API_URL: http://weather-service:8082/
+    depends_on:
+      - information-service
+      - weather-service
+    restart: unless-stopped

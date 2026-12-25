@@ -28,4 +28,4 @@ TODO: wkleić schemat
 # Uruchomienie aplikacji
 
 Docker compose 
-`docker compose build -up`
+`docker compose up --build`
