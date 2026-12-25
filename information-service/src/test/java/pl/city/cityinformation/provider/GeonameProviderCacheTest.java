@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.cache.CacheManager;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import pl.city.cityinformation.client.GeonamesClient;
 import pl.city.cityinformation.dto.Geoname.GeoNameCity;
@@ -21,7 +22,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@SpringBootTest(properties = "geoname.api.username=test")
+@SpringBootTest
+@ActiveProfiles("test")
 class GeonameProviderCacheTest {
     private static final GeoNameCity WARSAW =
             new GeoNameCity("Warsaw", "PL", "Poland", "city", 1702139L, "52.22977", "21.01178");

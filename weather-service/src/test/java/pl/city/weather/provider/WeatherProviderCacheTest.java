@@ -3,9 +3,11 @@ package pl.city.weather.provider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.cache.CacheManager;
 import org.springframework.http.HttpStatus;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import pl.city.common.exception.CityAggregatorException;
 import pl.city.weather.client.InfoplazaClient;
@@ -22,7 +24,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@SpringBootTest(properties = "infoplaza.api.key=test")
+@SpringBootTest
+@ActiveProfiles("test")
 class WeatherProviderCacheTest {
     private static final WeatherData WARSAW = new WeatherData("Warsaw", "Europe/Warsaw", null, List.of());
     private static final WeatherData KRAKOW = new WeatherData("Krakow", "Europe/Warsaw", null, List.of());
@@ -33,6 +36,8 @@ class WeatherProviderCacheTest {
     private WeatherProvider provider;
     @Autowired
     private CacheManager cacheManager;
+    @Value("${infoplaza.api.key}")
+    private String apiKey;
 
     @BeforeEach
     void clearCache() {
@@ -51,8 +56,8 @@ class WeatherProviderCacheTest {
 
     @Test
     void keepsDifferentPlacesSeparately() {
-        when(client.getForecast(52.23, 21.01, "test")).thenReturn(new WeatherResponse(true, WARSAW));
-        when(client.getForecast(50.06, 19.94, "test")).thenReturn(new WeatherResponse(true, KRAKOW));
+        when(client.getForecast(52.23, 21.01, apiKey)).thenReturn(new WeatherResponse(true, WARSAW));
+        when(client.getForecast(50.06, 19.94, apiKey)).thenReturn(new WeatherResponse(true, KRAKOW));
 
         assertEquals(WARSAW, provider.getWeather(52.23, 21.01));
         assertEquals(KRAKOW, provider.getWeather(50.06, 19.94));
