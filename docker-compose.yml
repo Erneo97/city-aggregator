@@ -1,13 +1,55 @@
 name: city-aggregator
 
 services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.16.2
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms400m -Xmx400m
+    ports:
+      - "127.0.0.1:9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    networks:
+      - elk-network
+
+  logstash:
+    build:
+      context: ./logstash
+      dockerfile: Dockerfile
+    environment:
+      - LS_JAVA_OPTS=-Xms256m -Xmx256m
+    ports:
+      - "127.0.0.1:5000:5000"
+    networks:
+      - elk-network
+    depends_on:
+      - elasticsearch
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:7.16.2
+    ports:
+      - "127.0.0.1:5601:5601"
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    networks:
+      - elk-network
+    depends_on:
+      - elasticsearch
+
   information-service:
     build:
       context: .
       args:
         MODULE: information-service
     environment:
+      SPRING_PROFILES_ACTIVE: elk
+      LOGSTASH_DESTINATION: logstash:5000
       GEONAME_API_USERNAME: ${GEONAME_API_USERNAME:?set it in the .env file}
+    networks:
+      - default
+      - elk-network
     restart: unless-stopped
 
   weather-service:
@@ -16,20 +58,36 @@ services:
       args:
         MODULE: weather-service
     environment:
+      SPRING_PROFILES_ACTIVE: elk
+      LOGSTASH_DESTINATION: logstash:5000
       INFOPLAZA_API_KEY: ${INFOPLAZA_API_KEY:?set it in the .env file}
+    networks:
+      - default
+      - elk-network
     restart: unless-stopped
 
   gateway-service:
     build:
       context: .
       args:
-        MODULE: gateway-service
+        MODULE: getway-service
     ports:
       - "8080:8080"
     environment:
+      SPRING_PROFILES_ACTIVE: elk
+      LOGSTASH_DESTINATION: logstash:5000
       CITYINFORMATION_API_URL: http://information-service:8081/
       WEATHERINFORMATION_API_URL: http://weather-service:8082/
     depends_on:
       - information-service
       - weather-service
+    networks:
+      - default
+      - elk-network
     restart: unless-stopped
+
+networks:
+  elk-network:
+
+volumes:
+  es_data:
