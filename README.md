@@ -102,6 +102,7 @@ Skrócona odpowiedź:
 
 - **Dokumentacja (Swagger UI):** <http://localhost:8080/api/swagger-ui/index.html>
 - **Błędy** mają format `ProblemDetail`. Gdy serwis wewnętrzny lub zewnętrzne API zwróci błąd, gateway odpowiada kodem `502`. Dotyczy to na razie także nieznalezionego miasta.
+- **Awaria zewnętrznego API:** information-service i weather-service ponawiają zapytanie (łącznie do 3 prób w ciągu 5 sekund, przy błędach 500 i 503 oraz problemach z połączeniem). Jeśli to nie pomoże, fallback zwraca `503`, a gateway `502`. Po serii błędów circuit breaker na chwilę wstrzymuje zapytania do tego API.
 - **Czas:** kontenery działają w UTC, więc `requestedAt` też jest w UTC.
 
 ## Logi (ELK)

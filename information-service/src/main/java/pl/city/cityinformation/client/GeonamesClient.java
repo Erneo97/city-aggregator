@@ -4,9 +4,11 @@ import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import pl.city.cityinformation.dto.Geoname.GeonameDto;
+import pl.city.cityinformation.factory.GeonamesClientFallbackFactory;
 
 
-@FeignClient(name = "city-aggregator", url = "${geoname.api.url}")
+@FeignClient(name = "city-aggregator", url = "${geoname.api.url}",
+        fallbackFactory = GeonamesClientFallbackFactory.class)
 public interface GeonamesClient {
     @GetMapping
     GeonameDto getCity(
